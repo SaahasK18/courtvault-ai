@@ -1,0 +1,54 @@
+---
+description: Engineering rules for CourtVault AI
+alwaysApply: true
+---
+
+# Project context
+
+CourtVault AI is an AI-powered basketball document-management prototype.
+
+## Technology
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- TanStack Query
+- Axios
+- React Dropzone
+- React Markdown
+- Lucide React
+
+Backend:
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+- OpenAI Python SDK
+- PyMuPDF
+- python-docx
+
+## Engineering rules
+
+- Do not expose secrets to the frontend.
+- Never place the OpenAI API key in Vite environment variables.
+- Use strict TypeScript and avoid `any`.
+- Use Pydantic response schemas for API endpoints.
+- Keep API routes thin and move business logic into services.
+- Use SQLAlchemy 2-style models and queries.
+- Validate file type, extension, size, and safe filename.
+- Generate UUID-based stored filenames.
+- Do not trust client-provided MIME types alone.
+- Return clear, safe HTTP errors.
+- Do not expose stack traces or API keys.
+- Clean up partially stored files when an upload fails.
+- Preserve the original uploaded document.
+- Keep UI components accessible and keyboard navigable.
+- Include loading, empty, success, and error states.
+- Keep the visual design professional and basketball-inspired, not cartoonish.
+- Use a neutral dark navy and off-white interface with restrained orange accents.
+- Run relevant tests and type checks after meaningful changes.
+- Do not rewrite unrelated working code.
+- Before editing, inspect the current implementation.
+- At the end of every task, summarize changed files, tests run, and remaining issues.

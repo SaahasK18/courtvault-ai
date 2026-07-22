@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- Dark navy surfaces (sidebar, deep chrome) --- */
+  --color-navy-950: #060b17;
+  --color-navy-900: #0b1220;
+  --color-navy-800: #111a2e;
+  --color-navy-700: #1a2540;
+  --color-navy-600: #2a3654;
+  --color-navy-500: #3b4a70;
+
+  /* --- Warm off-white surfaces (main workspace) --- */
+  --color-sand-50: #f7f5f0;
+  --color-sand-100: #f1eee6;
+  --color-sand-200: #e7e3d8;
+  --color-sand-300: #d8d2c3;
+
+  /* Card / paper surfaces */
+  --color-paper: #ffffff;
+  --color-line: #e6e1d5;
+
+  /* --- Ink foreground for the light workspace --- */
+  --color-ink-900: #101828;
+  --color-ink-700: #344054;
+  --color-ink-500: #667085;
+  --color-ink-400: #98a2b3;
+
+  /* --- Bone foreground for the dark sidebar --- */
+  --color-bone-50: #f8f6f1;
+  --color-bone-100: #efece4;
+  --color-bone-200: #d9d5c8;
+  --color-bone-300: #a7afc0;
+  --color-bone-400: #7a8398;
+  --color-bone-500: #5b6478;
+
+  /* --- Restrained basketball-orange accent --- */
+  --color-court-700: #a04e1f;
+  --color-court-600: #c05e26;
+  --color-court-500: #d97133;
+  --color-court-400: #e5894f;
+  --color-court-300: #f0a877;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-sand-50);
+  color: var(--color-ink-700);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Visible, consistent keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-court-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Subtle court-line / data-grid motif for hero and empty surfaces. */
+.court-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.court-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
